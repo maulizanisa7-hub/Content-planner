@@ -1,363 +1,130 @@
-/* Variabel warna */
-:root {
-    --bg: #f5f6f8;
-    --card: #ffffff;
-    --text: #222831;
-    --muted: #6b7280;
-    --line: #dfe3e8;
-    --primary: #3b5bdb;
-    --green: #2f9e44;
-    --yellow: #f08c00;
-    --red: #e03131;
+/* ===== VARIABEL (:root) ===== */
+:root { /* :root = elemen <html>; variabel di sini bisa dipakai di seluruh CSS */
+  --color-bg: #f3f6fa; /* warna latar halaman */
+  --color-surface: #ffffff; /* warna kartu/permukaan */
+  --color-ink: #12263a; /* warna teks utama */
+  --color-muted: #5b6b7c; /* warna teks pendukung */
+  --color-primary: #2457f5; /* warna utama (tombol, logo) */
+  --color-accent: #ffb400; /* warna aksen (tombol CTA) */
+  --color-border: #d9e1ea; /* warna garis tepi */
+  --color-instagram: #d6336c; /* warna label Instagram */
+  --color-tiktok: #0f9d8a; /* warna label TikTok */
+  --color-youtube: #e03131; /* warna label YouTube */
+  --font-main: "Segoe UI", system-ui, sans-serif; /* jenis huruf + cadangan */
+  --fs-sm: 0.875rem; /* ukuran teks kecil */
+  --fs-base: 1rem; /* ukuran teks normal */
+  --fs-lg: 1.5rem; /* ukuran judul section */
+  --fs-xl: clamp(2rem, 5vw, 3.25rem); /* ukuran judul hero, menyesuaikan lebar layar */
+  --space-1: 0.5rem; /* jarak kecil */
+  --space-2: 1rem; /* jarak sedang */
+  --space-3: 2rem; /* jarak besar */
+  --space-4: 4rem; /* jarak antar section */
+  --radius: 10px; /* kelengkungan sudut */
+  --container: 1120px; /* lebar maksimum konten */
 }
 
-/* Dasar */
-* {
-    box-sizing: border-box;
+/* ===== RESET & DASAR ===== */
+* { /* selector universal: berlaku ke semua elemen */
+  margin: 0; /* hapus margin bawaan browser */
+  padding: 0; /* hapus padding bawaan browser */
+  box-sizing: border-box; /* padding & border dihitung dalam lebar elemen */
+}
+html { scroll-behavior: smooth; } /* gulir halus saat klik menu */
+body { /* gaya dasar halaman */
+  font-family: var(--font-main); /* pakai variabel font */
+  font-size: var(--fs-base); /* ukuran teks dasar */
+  color: var(--color-ink); /* warna teks */
+  background: var(--color-bg); /* warna latar */
+  line-height: 1.6; /* tinggi baris agar mudah dibaca */
+}
+a { color: inherit; text-decoration: none; } /* tautan ikut warna induk, tanpa garis bawah */
+.container { /* pembungkus konten */
+  width: min(100% - 2rem, var(--container)); /* lebar penuh dikurangi margin, maksimal 1120px */
+  margin-inline: auto; /* rata tengah horizontal */
 }
 
-body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 15px/1.5 Arial, sans-serif;
+/* ===== TOMBOL ===== */
+.btn { /* gaya dasar semua tombol */
+  display: inline-block; /* agar padding berfungsi pada tautan */
+  padding: 0.65rem 1.25rem; /* ruang dalam tombol */
+  border-radius: var(--radius); /* sudut melengkung */
+  font-weight: 600; /* teks tebal */
+  border: 2px solid transparent; /* border tak terlihat agar ukuran tetap sama */
+  transition: transform 0.15s; /* animasi halus saat hover */
 }
+.btn:hover { transform: translateY(-2px); } /* tombol naik sedikit saat disorot */
+.btn:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; } /* penanda fokus keyboard */
+.btn--primary { background: var(--color-primary); color: #fff; } /* tombol biru */
+.btn--accent { background: var(--color-accent); color: var(--color-ink); } /* tombol kuning */
+.btn--ghost { border-color: var(--color-ink); } /* tombol hanya garis tepi */
 
-.wrap {
-    max-width: 1050px;
-    margin: 0 auto;
-    padding: 0 16px;
+/* ===== BAGIAN 1: HEADER ===== */
+.header { /* kepala halaman */
+  background: var(--color-surface); /* latar putih */
+  border-bottom: 1px solid var(--color-border); /* garis pemisah bawah */
+  position: sticky; /* menempel di atas saat gulir */
+  top: 0; /* menempel di posisi paling atas */
+  z-index: 10; /* tampil di atas elemen lain */
 }
-
-h1 {
-    margin: 0;
-    font-size: 28px;
+.header__inner { /* isi header */
+  display: flex; /* susun berjajar */
+  align-items: center; /* rata tengah vertikal */
+  justify-content: space-between; /* logo kiri, tombol kanan */
+  padding-block: var(--space-2); /* ruang atas-bawah */
+  gap: var(--space-2); /* jarak antar elemen */
 }
+.logo { font-size: 1.25rem; font-weight: 800; color: var(--color-primary); } /* gaya logo */
+.nav { display: flex; gap: var(--space-3); } /* menu berjajar dengan jarak */
+.nav__link { color: var(--color-muted); font-weight: 500; } /* gaya tautan menu */
+.nav__link:hover { color: var(--color-ink); } /* warna berubah saat hover */
 
-h2 {
-    font-size: 20px;
-    margin: 0 0 10px;
+/* ===== BAGIAN 2: HERO ===== */
+.hero { padding-block: var(--space-4); } /* ruang atas-bawah hero */
+.hero__inner { max-width: 720px; } /* batasi lebar agar teks tidak terlalu panjang */
+.hero__title { font-size: var(--fs-xl); line-height: 1.15; margin-bottom: var(--space-2); } /* judul besar */
+.hero__text { color: var(--color-muted); margin-bottom: var(--space-3); } /* deskripsi berwarna abu */
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); } /* tombol berjajar, turun baris di HP */
+
+/* ===== BAGIAN 3: KALENDER ===== */
+.planner { padding-bottom: var(--space-4); } /* ruang bawah section */
+.section-title { font-size: var(--fs-lg); margin-bottom: var(--space-3); } /* judul section */
+.planner__grid { /* grid kalender */
+  display: grid; /* aktifkan grid */
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* kolom otomatis, minimal 150px */
+  gap: var(--space-2); /* jarak antar hari */
 }
-
-.meta {
-    font-size: 13px;
-    color: var(--muted);
+.day { /* kartu satu hari */
+  background: var(--color-surface); /* latar putih */
+  border: 1px solid var(--color-border); /* garis tepi */
+  border-radius: var(--radius); /* sudut melengkung */
+  padding: var(--space-2); /* ruang dalam */
+  min-height: 160px; /* tinggi minimum agar rapi */
 }
-
-section {
-    margin-top: 32px;
+.day__name { font-size: var(--fs-base); margin-bottom: var(--space-1); } /* nama hari */
+.day__empty { color: var(--color-muted); font-size: var(--fs-sm); } /* teks keadaan kosong */
+.post { /* item konten */
+  border-left: 4px solid var(--post-color, var(--color-primary)); /* garis warna platform */
+  padding-left: var(--space-1); /* jarak teks dari garis */
 }
+.post--instagram { --post-color: var(--color-instagram); } /* set warna ke variabel Instagram */
+.post--tiktok { --post-color: var(--color-tiktok); } /* set warna ke variabel TikTok */
+.post--youtube { --post-color: var(--color-youtube); } /* set warna ke variabel YouTube */
+.post__platform { color: var(--post-color); font-size: var(--fs-sm); font-weight: 700; } /* label platform berwarna */
+.post__title { font-weight: 600; line-height: 1.35; } /* judul konten */
+.post__time { color: var(--color-muted); font-size: var(--fs-sm); } /* jam tayang */
 
-/* Header */
-.hero {
-    background: var(--card);
-    border-bottom: 1px solid var(--line);
-    padding: 24px 0;
-    margin-bottom: 20px;
+/* ===== BAGIAN 4: FOOTER ===== */
+.footer { background: var(--color-ink); color: #fff; padding-block: var(--space-3); } /* footer gelap */
+.footer__inner { display: grid; gap: 0.25rem; } /* susun ke bawah dengan jarak kecil */
+.footer__brand { font-weight: 800; font-size: 1.125rem; } /* nama brand */
+.footer__text { color: var(--color-accent); } /* email berwarna aksen */
+.footer__copy { font-size: var(--fs-sm); opacity: 0.7; } /* hak cipta samar */
+
+/* ===== RESPONSIF ===== */
+@media (max-width: 640px) { /* aturan khusus layar HP (<=640px) */
+  .nav { display: none; } /* sembunyikan menu agar header tidak sesak */
 }
-
-.kicker {
-    margin: 0 0 4px;
-    color: var(--primary);
-    font-weight: bold;
-    font-size: 13px;
-}
-
-.lead {
-    margin: 6px 0 12px;
-    color: var(--muted);
-}
-
-.stages {
-    display: flex;
-    gap: 8px;
-    list-style: none;
-    padding: 0;
-    margin: 0 0 14px;
-    font-size: 13px;
-    color: var(--muted);
-}
-
-.stages li:not(:last-child)::after {
-    content: " >";
-}
-
-.hero-btns {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-/* Tombol dan input */
-button, select, input {
-    font: inherit;
-    color: inherit;
-}
-
-button {
-    padding: 7px 14px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-button:hover {
-    border-color: var(--primary);
-}
-
-.pri {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
-}
-
-.alt {
-    border-color: var(--primary);
-    color: var(--primary);
-}
-
-.sm {
-    padding: 2px 8px;
-    font-size: 13px;
-}
-
-select, input {
-    width: 100%;
-    padding: 6px 8px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-}
-
-/* Ringkasan */
-.stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 12px;
-    margin-bottom: 28px;
-}
-
-.stat {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 12px 14px;
-}
-
-.stat span {
-    font-size: 13px;
-    color: var(--muted);
-}
-
-.stat b {
-    display: block;
-    font-size: 20px;
-}
-
-/* Filter */
-.bar {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin: 10px 0 14px;
-}
-
-.bar select {
-    width: auto;
-}
-
-.pill.on {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
-}
-
-/* Papan */
-.board {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 12px;
-    align-items: start;
-}
-
-.col {
-    background: #eceef2;
-    border-radius: 8px;
-    padding: 10px;
-}
-
-.col h3 {
-    display: flex;
-    justify-content: space-between;
-    margin: 0 0 8px;
-    font-size: 14px;
-}
-
-.card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 10px;
-    margin-bottom: 8px;
-}
-
-.card.tt {
-    border-left: 4px solid #12b5b5;
-}
-
-.card.ig {
-    border-left: 4px solid #d6336c;
-}
-
-.card p {
-    margin: 0;
-    font-weight: bold;
-}
-
-.acts {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-top: 8px;
-}
-
-.empty {
-    font-size: 13px;
-    color: var(--muted);
-}
-
-/* Label deadline */
-.badge {
-    display: inline-block;
-    margin-top: 6px;
-    padding: 1px 8px;
-    border-radius: 10px;
-    font-size: 12px;
-}
-
-.b-ok {
-    background: #d3f9d8;
-    color: var(--green);
-}
-
-.b-wr {
-    background: #fff3bf;
-    color: var(--yellow);
-}
-
-.b-er {
-    background: #ffe3e3;
-    color: var(--red);
-}
-
-.b-n {
-    background: #eceef2;
-    color: var(--muted);
-}
-
-/* Endorsement */
-.row {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr 1fr auto;
-    gap: 10px;
-    align-items: center;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 10px 12px;
-    margin-bottom: 8px;
-}
-
-.row select {
-    padding: 3px 6px;
-}
-
-/* Rekap */
-.two {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 12px;
-}
-
-.panel {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 14px;
-}
-
-.bars {
-    display: flex;
-    gap: 8px;
-    align-items: flex-end;
-    height: 140px;
-    margin-top: 10px;
-}
-
-.bars div {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    height: 100%;
-    text-align: center;
-    font-size: 12px;
-}
-
-.bars i {
-    display: block;
-    background: var(--primary);
-    border-radius: 4px 4px 0 0;
-    min-height: 3px;
-    margin-bottom: 4px;
-}
-
-.li {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 6px 0;
-    border-bottom: 1px solid var(--line);
-}
-
-.foot {
-    margin: 28px 0 36px;
-}
-
-/* Form dialog */
-dialog {
-    width: min(420px, 92vw);
-    padding: 20px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    color: var(--text);
-}
-
-dialog::backdrop {
-    background: rgba(0, 0, 0, 0.4);
-}
-
-label {
-    display: block;
-    margin-top: 10px;
-    font-size: 13px;
-}
-
-label input, label select {
-    margin-top: 4px;
-}
-
-.fb {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    margin-top: 16px;
-}
-
-/* HP */
-@media (max-width: 700px) {
-    .row {
-        grid-template-columns: 1fr 1fr;
-    }
+@media (prefers-reduced-motion: reduce) { /* untuk pengguna yang mematikan animasi */
+  html { scroll-behavior: auto; } /* matikan gulir halus */
+  .btn { transition: none; } /* matikan animasi tombol */
 }

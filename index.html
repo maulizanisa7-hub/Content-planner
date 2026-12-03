@@ -1,106 +1,115 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Content planner kreator</title>
-    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap"
-          rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<!DOCTYPE html> <!-- Memberitahu browser bahwa ini dokumen HTML5 -->
+<html lang="id"> <!-- Elemen akar; lang="id" = bahasa Indonesia (membantu SEO & screen reader) -->
+<head> <!-- Berisi informasi tentang halaman (tidak tampil di layar) -->
+  <meta charset="UTF-8"> <!-- Encoding UTF-8 agar karakter Indonesia tampil benar -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Membuat halaman responsif di HP -->
+  <title>PlanKonten - Content Planner</title> <!-- Judul di tab browser -->
+  <link rel="stylesheet" href="style.css"> <!-- Menghubungkan file CSS eksternal -->
+</head> <!-- Akhir head -->
+<body> <!-- Semua isi yang tampil di layar -->
 
-<header class="hero">
-    <div class="wrap">
-        <p class="kicker">Studio kreator TikTok dan Reels</p>
-        <h1>Content planner</h1>
-        <p class="lead">Atur jadwal posting, pantau progres produksi, dan catat pemasukan endorsement di satu
-            tempat.</p>
-        <ol class="stages" aria-label="Tahapan produksi">
-            <li class="s1">Ide</li>
-            <li class="s2">Take video</li>
-            <li class="s3">Editing</li>
-            <li class="s4">Tayang</li>
-        </ol>
-        <div class="hero-btns">
-            <button class="pri" id="addK">Konten baru</button>
-            <button class="alt" id="addE">Endorsement baru</button>
-        </div>
-    </div>
-</header>
+  <!-- ========== BAGIAN 1: HEADER ========== -->
+  <header class="header"> <!-- Tag semantik untuk bagian kepala website -->
+    <div class="container header__inner"> <!-- Pembungkus agar isi header rata tengah & berjajar -->
+      <a href="#" class="logo">PlanKonten</a> <!-- Logo/nama brand yang bisa diklik -->
+      <nav class="nav" aria-label="Navigasi utama"> <!-- Tag semantik untuk menu navigasi -->
+        <a href="#beranda" class="nav__link">Beranda</a> <!-- Tautan ke bagian 2 -->
+        <a href="#kalender" class="nav__link">Kalender</a> <!-- Tautan ke bagian 3 -->
+        <a href="#kontak" class="nav__link">Kontak</a> <!-- Tautan ke bagian 4 -->
+      </nav> <!-- Akhir navigasi -->
+      <a href="#kalender" class="btn btn--accent">Mulai merencanakan</a> <!-- Tombol ajakan (CTA) di header -->
+    </div> <!-- Akhir pembungkus header -->
+  </header> <!-- Akhir bagian 1 -->
 
-<main class="wrap">
-    <div class="stats" id="stats"></div>
+  <main> <!-- Isi utama halaman (hanya satu per halaman) -->
 
-    <h2>Papan produksi</h2>
-    <div class="bar" id="filters"></div>
-    <div class="board" id="board"></div>
+    <!-- ========== BAGIAN 2: HERO ========== -->
+    <section id="beranda" class="hero"> <!-- Section pembuka; id dipakai untuk tautan menu -->
+      <div class="container hero__inner"> <!-- Pembungkus isi hero -->
+        <h1 class="hero__title">Rencanakan konten seminggu dalam satu layar</h1> <!-- Judul utama (h1 hanya satu) -->
+        <p class="hero__text">Atur ide, jadwal posting, dan platform tanpa lompat antar aplikasi.</p> <!-- Deskripsi singkat -->
+        <div class="hero__actions"> <!-- Wadah dua tombol -->
+          <a href="#kalender" class="btn btn--primary">Lihat kalender</a> <!-- Tombol utama -->
+          <a href="#kontak" class="btn btn--ghost">Hubungi kami</a> <!-- Tombol sekunder (outline) -->
+        </div> <!-- Akhir wadah tombol -->
+      </div> <!-- Akhir pembungkus hero -->
+    </section> <!-- Akhir bagian 2 -->
 
-    <section>
-        <h2>Endorsement</h2>
-        <div id="endo"></div>
-    </section>
+    <!-- ========== BAGIAN 3: KALENDER KONTEN ========== -->
+    <section id="kalender" class="planner"> <!-- Section kalender mingguan -->
+      <div class="container"> <!-- Pembungkus agar lebar terbatas -->
+        <h2 class="section-title">Kalender konten minggu ini</h2> <!-- Judul section -->
+        <div class="planner__grid"> <!-- Grid 7 kolom (Senin-Minggu) -->
 
-    <section>
-        <h2>Rekap pemasukan</h2>
-        <div class="two">
-            <div class="panel">
-                <div class="meta">Pemasukan lunas per bulan</div>
-                <div class="bars" id="bars"></div>
-            </div>
-            <div class="panel">
-                <div class="meta">Per brand</div>
-                <div id="brands"></div>
-            </div>
-        </div>
-    </section>
+          <article class="day"> <!-- Kartu satu hari -->
+            <h3 class="day__name">Senin</h3> <!-- Nama hari -->
+            <div class="post post--instagram"> <!-- Item konten; modifier = warna platform -->
+              <span class="post__platform">Instagram</span> <!-- Label platform -->
+              <p class="post__title">Carousel tips belajar</p> <!-- Judul konten -->
+              <time class="post__time" datetime="19:00">19.00</time> <!-- Jam tayang (tag waktu semantik) -->
+            </div> <!-- Akhir item -->
+          </article> <!-- Akhir kartu Senin -->
 
-    <p class="foot">
-        <button class="sm" id="reset">Reset ke data contoh</button>
-    </p>
-</main>
+          <article class="day"> <!-- Kartu hari Selasa -->
+            <h3 class="day__name">Selasa</h3> <!-- Nama hari -->
+            <div class="post post--tiktok"> <!-- Item konten TikTok -->
+              <span class="post__platform">TikTok</span> <!-- Label platform -->
+              <p class="post__title">Video behind the scene</p> <!-- Judul konten -->
+              <time class="post__time" datetime="12:00">12.00</time> <!-- Jam tayang -->
+            </div> <!-- Akhir item -->
+          </article> <!-- Akhir kartu Selasa -->
 
-<dialog id="dK">
-    <form method="dialog" id="fK">
-        <h2 id="tK">Konten</h2>
-        <label>Judul<input name="judul" required></label>
-        <label>Platform<select name="platform">
-            <option>TikTok</option>
-            <option>Reels</option>
-        </select></label>
-        <label>Status<select name="status">
-            <option>Ide</option>
-            <option>Take Video</option>
-            <option>Editing</option>
-            <option>Tayang</option>
-        </select></label>
-        <label>Tanggal tayang<input type="date" name="tanggal" required></label>
-        <label>Endorsement terkait<select name="endoId" id="selE"></select></label>
-        <div class="fb">
-            <button type="button" data-close>Batal</button>
-            <button class="pri">Simpan</button>
-        </div>
-    </form>
-</dialog>
+          <article class="day"> <!-- Kartu hari Rabu -->
+            <h3 class="day__name">Rabu</h3> <!-- Nama hari -->
+            <p class="day__empty">Belum ada konten</p> <!-- Keadaan kosong: mengajak menambah konten -->
+          </article> <!-- Akhir kartu Rabu -->
 
-<dialog id="dE">
-    <form method="dialog" id="fE">
-        <h2 id="tE">Endorsement</h2>
-        <label>Brand<input name="brand" required></label>
-        <label>Nilai kontrak (Rp)<input type="number" name="nilai" min="0" step="50000" required></label>
-        <label>Deadline posting<input type="date" name="deadline" required></label>
-        <label>Status bayar<select name="statusBayar">
-            <option>Belum dibayar</option>
-            <option>DP</option>
-            <option>Lunas</option>
-        </select></label>
-        <div class="fb">
-            <button type="button" data-close>Batal</button>
-            <button class="pri">Simpan</button>
-        </div>
-    </form>
-</dialog>
+          <article class="day"> <!-- Kartu hari Kamis -->
+            <h3 class="day__name">Kamis</h3> <!-- Nama hari -->
+            <div class="post post--youtube"> <!-- Item konten YouTube -->
+              <span class="post__platform">YouTube</span> <!-- Label platform -->
+              <p class="post__title">Tutorial singkat 5 menit</p> <!-- Judul konten -->
+              <time class="post__time" datetime="16:00">16.00</time> <!-- Jam tayang -->
+            </div> <!-- Akhir item -->
+          </article> <!-- Akhir kartu Kamis -->
 
-<script src="script.js"></script>
-</body>
-</html>
+          <article class="day"> <!-- Kartu hari Jumat -->
+            <h3 class="day__name">Jumat</h3> <!-- Nama hari -->
+            <div class="post post--instagram"> <!-- Item konten Instagram -->
+              <span class="post__platform">Instagram</span> <!-- Label platform -->
+              <p class="post__title">Quote motivasi</p> <!-- Judul konten -->
+              <time class="post__time" datetime="08:00">08.00</time> <!-- Jam tayang -->
+            </div> <!-- Akhir item -->
+          </article> <!-- Akhir kartu Jumat -->
+
+          <article class="day"> <!-- Kartu hari Sabtu -->
+            <h3 class="day__name">Sabtu</h3> <!-- Nama hari -->
+            <p class="day__empty">Belum ada konten</p> <!-- Keadaan kosong -->
+          </article> <!-- Akhir kartu Sabtu -->
+
+          <article class="day"> <!-- Kartu hari Minggu -->
+            <h3 class="day__name">Minggu</h3> <!-- Nama hari -->
+            <div class="post post--tiktok"> <!-- Item konten TikTok -->
+              <span class="post__platform">TikTok</span> <!-- Label platform -->
+              <p class="post__title">Rekap mingguan</p> <!-- Judul konten -->
+              <time class="post__time" datetime="20:00">20.00</time> <!-- Jam tayang -->
+            </div> <!-- Akhir item -->
+          </article> <!-- Akhir kartu Minggu -->
+
+        </div> <!-- Akhir grid kalender -->
+      </div> <!-- Akhir pembungkus -->
+    </section> <!-- Akhir bagian 3 -->
+
+  </main> <!-- Akhir isi utama -->
+
+  <!-- ========== BAGIAN 4: FOOTER ========== -->
+  <footer id="kontak" class="footer"> <!-- Tag semantik kaki halaman; id untuk menu Kontak -->
+    <div class="container footer__inner"> <!-- Pembungkus isi footer -->
+      <p class="footer__brand">PlanKonten</p> <!-- Nama brand di footer -->
+      <p class="footer__text">halo@plankonten.id</p> <!-- Alamat email kontak (ganti sesuai milikmu) -->
+      <p class="footer__copy">&copy; 2026 PlanKonten. Semua hak dilindungi.</p> <!-- Hak cipta; &copy; = simbol © -->
+    </div> <!-- Akhir pembungkus footer -->
+  </footer> <!-- Akhir bagian 4 -->
+
+</body> <!-- Akhir body -->
+</html> <!-- Akhir dokumen -->
